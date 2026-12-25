@@ -865,6 +865,7 @@ const bells=read('E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1
 const wishA='C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 ';
 const wish=read('G4:1 '+wishA+'C5:2 G4:1 '+wishA+'C5:3');
 const songs=[{m:night,pick:0,ch:'C C C C G G C C F F C C F F C C G G C C C G C C',beat:.62},{m:tree,pick:1,ch:'C C G C C G7 G7 C C C G C R',beat:.66},{m:bells,pick:0,bar:4,ch:'C C C C F C D7 G C C C C F C G7 C',beat:.5},{m:wish,pick:1,ch:'C F D7 G E7 F G7 C C F D7 G E7 F G7 C',beat:.52}];
+songs.unshift({src:'bgm/forest.mp3',times:2},{src:'bgm/icecream.mp3'},{src:'bgm/funday.mp3'});
 const TR={Am:[45,57,64],D7:[38,54,60],E7:[40,56,62],C:[48,55,64],G:[43,55,62],G7:[43,53,59],F:[41,57,60]};
 let ac,out,timer,next=0,idx=0;
 const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -873,20 +874,27 @@ function pop(m,t,v){for(const[r,a,d]of[[1,1,.45],[4,.12,.09]]){const o=ac.create
 function play(s,t0){let at=0;for(const[m,d]of s.m){if(m)s.cute?pop(m,t0+at*s.beat,.2):tone(m,t0+at*s.beat,.16,Math.max(1.3,d*s.beat*1.5));at+=d}
  s.ch.split(' ').forEach((c,i)=>{const n=TR[c];if(!n)return;const b=t0+(s.pick+i*(s.bar||3))*s.beat;if(s.cute){for(const k of[0,2]){pop(n[0],b+k*s.beat,.13);pop(n[1],b+(k+1)*s.beat,.05);pop(n[2],b+(k+1)*s.beat,.05)}return}tone(n[0],b,.09,2.2);tone(n[1],b+s.beat,.045,1.4);tone(n[2],b+s.beat*2,.045,1.4)});
  return t0+at*s.beat+1.5}
-function tick(){while(next<ac.currentTime+1){next=play(songs[idx++%songs.length],next)}}
-function stop(){clearInterval(timer);timer=0;if(ac){ac.close();ac=null}}
-function start(){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);ac.resume();next=ac.currentTime+.1;tick();timer=setInterval(tick,300)}
-const show=()=>{btn.setAttribute('aria-pressed',!!timer);btn.textContent=timer?'♪ '+(cur+1)+'/'+songs.length:'♪ OFF'};
+let queued=false;
+function tick(){if(!queued){queued=true;next=play(songs[idx],next)}else if(next<ac.currentTime)skip()}
+let au=null,on=false,plays=0;
+function stop(){on=false;clearInterval(timer);timer=0;if(ac){ac.close();ac=null}if(au){au.onended=au.onerror=null;au.pause();au=null}}
+function synth(){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);ac.resume();next=ac.currentTime+.1;queued=false;tick();if(ac&&!timer)timer=setInterval(tick,300)}
+/* recorded tracks are CC0 files (OpenGameArt) kept next to the page; carols are synthesised */
+function skip(){cur=(cur+1)%songs.length;stop();start();show()}
+function start(){on=true;idx=cur;const s=songs[cur];if(!s.src){synth();return}
+ plays=0;au=new Audio(s.src);au.volume=.7;au.onended=()=>{if(++plays<(s.times||1)){au.currentTime=0;au.play()}else skip()};
+ au.play().catch(()=>{stop();show()})}
+const show=()=>{btn.setAttribute('aria-pressed',on);btn.textContent=on?'♪ '+(cur+1)+'/'+songs.length:'♪ OFF'};
 let cur=0;
-btn.onclick=()=>{timer?stop():(idx=cur,start());show()};
-document.getElementById('bgmnext').onclick=()=>{cur=(cur+1)%songs.length;stop();idx=cur;start();show()};
+btn.onclick=()=>{on?stop():start();show()};
+document.getElementById('bgmnext').onclick=skip;
 /* the controls sit at the very top; once the header scrolls away (or on wide screens) they stay in the top corner */
 const box=document.getElementById('bgmbox'),head=document.querySelector('header'),wide=matchMedia('(min-width:761px),(min-width:600px) and (orientation:landscape)');
 const place=()=>{const f=wide.matches||scrollY>40;box.classList.toggle('float',f);document.body.classList.toggle('bgmfloat',f)};
 addEventListener('scroll',place,{passive:true});wide.addEventListener('change',place);place();
 /* soft tap sound on every button */
 let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('button,summary'))return;try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();const t=fx.currentTime,o=fx.createOscillator(),g=fx.createGain();o.frequency.setValueAtTime(720,t);o.frequency.exponentialRampToValueAtTime(430,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(fx.destination);o.start(t);o.stop(t+.08);window.__clicks=(window.__clicks||0)+1}catch(_){}},true);
-document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
-window.__bgm={songs,state:()=>ac&&ac.state,cur:()=>cur}})();
+document.addEventListener('visibilitychange',()=>{const h=document.hidden;if(au){h?au.pause():au.play()}if(ac){h?ac.suspend():ac.resume()}});
+window.__bgm={songs,state:()=>au?(au.paused?'paused':'running '+au.currentTime.toFixed(1)):ac&&ac.state,cur:()=>cur}})();
 </script>
 </body></html>
