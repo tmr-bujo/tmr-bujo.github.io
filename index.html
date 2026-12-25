@@ -376,12 +376,12 @@ const dtopH=(f,H)=>f==='daily'&&S.dtop!=='none'?9:0;
 function dayTop(k,x,y,w,h,m){if(S.dtop==='clock'){const R=h/2-2.6;clock(k,x+w/2,y+h/2,R,false);return}
  const cw=w/7,rows=Math.ceil(((dw(m,1)-S.start+7)%7+nd(m))/7),rh=(h-4)/(rows+1),off=(dw(m,1)-S.start+7)%7;k.text(mname(m),x,y+1.6,2.8,k.th.acc,'left');
  dows().forEach((n,i)=>k.text(n,x+cw*(i+.5),y+2.5+rh*.5+1.5,1.8,'#8b8680'));for(let d=1;m&&d<=nd(m);d++){const p=off+d-1;k.text(d,x+cw*(p%7+.5),y+4+rh*(Math.floor(p/7)+1.5),Math.min(2.2,rh*.85),red(m,d)?'#c0504a':'#3a3836')}
- k.line(x,y+h,x+w,y+h,'#d2cfca',.2)}
+}
 const rcGeo=(W,H)=>{if(W>H){const m=W/2;return{land:true,a:9,b:m-5,c:m+5,d:W-9,t:13,sub:20,date:27,d1:31.5,item:i=>37+(H-52)/6*i,best:i=>13+13*i,bl:7.5,d3:H-38,total:H-31,bar:H-25,bh:8,bye:H-11}}
  const u=(H-10)/138,Y=v=>5+v*u;return{land:false,a:9,b:W-9,c:9,d:W-9,t:Y(8),sub:Y(14),date:Y(21),d1:Y(25),item:i=>Y(33+6.3*i),d2:Y(77),best:i=>Y(83+12*i),bl:7*u,d3:Y(116),total:Y(121),bar:Y(126),bh:6*u,bye:Y(135)}};
 const quoteGeo=H=>{const n=H<110?3:4;return{n,ch:(H-18-2.5*(n-1))/n}};
 function day(k,x,y,w,h,top0=0,m=1){const small=h<100,wd=S.lang==='en'?'S M T W T F S':S.lang==='ja'?'日 月 火 水 木 金 土':'일 월 화 수 목 금 토';
- if(top0){const L_=S.dpos==='l',ww=S.dtop==='clock'?18:27,tx=L_?x+ww+3:x;dayTop(k,L_?x:x+w-ww,y,ww,18,m);k.title('___ / ___',tx,y+6,5.5,w-ww-3);k.text(wd,L_?x+w:tx,y+14,2.2,'#8b8680',L_?'right':'left');k.line(x,y+19,x+w,y+19,k.th.acc,.35);y+=top0+1;h-=top0+1}
+ if(top0){const L_=S.dpos==='l',ww=S.dtop==='clock'?18:27,tx=L_?x+ww+3:x;dayTop(k,L_?x:x+w-ww,y,ww,18,m);k.title('___ / ___',tx,y+6,5.5,w-ww-3);k.text(wd,L_?x+w:tx,y+14,2.2,'#8b8680',L_?'right':'left');if(S.dtop!=='month')k.line(x,y+19,x+w,y+19,k.th.acc,.35);y+=top0+1;h-=top0+1}
  else{k.title('___ / ___',x,y+4,small?4:5.5);k.text(wd,x+w,y+4.5,2.2,'#8b8680','right');k.line(x,y+9,x+w,y+9,k.th.acc,.35)}
  const n=small?3:5,row=small?5:top0?6:6.5;k.text(t('오늘 할 일','To do'),x,y+13,2.8,k.th.acc,'left');for(let i=0;i<n;i++){const q=y+16+row*i;k.rect(x,q+1,2.8,2.8);k.line(x+5,q+4,x+w,q+4)}
  const top=y+18+row*n,bot=y+h-(small?7:14),tw=small?-4:w*.42;if(!small){const hh=(bot-top-4)/18;k.text(t('시간 기록','Time log'),x,top+1.5,2.8,k.th.acc,'left');for(let i=0;i<18;i++){const q=top+4+hh*i;k.text(i+6,x+1.8,q+hh/2,Math.min(1.9,hh*.75),'#8b8680');k.line(x,q+hh,x+tw,q+hh,'#dcd9d4',.15)}k.line(x+4,top+4,x+4,bot,'#dcd9d4',.15)}
