@@ -133,10 +133,11 @@ aside>header{border-bottom:1px solid var(--line)}
 @media screen and (min-width:761px),screen and (min-width:600px) and (orientation:landscape){#forms>h3,#forms>#graphbox,#forms>#combobox{scroll-margin-top:12px}}
 #forms>#graphbox>h3,#forms>#combobox>h3{font-size:17px;font-weight:800}
 /* one heading style everywhere: charcoal text, same bar */
-/* tall lettering for everything inside, headings stay in the original gothic */
-body *:not(.brand){font-family:'tmrtall','Gothic A1','Noto Sans JP',sans-serif!important}
-body h2:not(.brand),body h2 *:not(.brand),body h3:not(.brand),body h3 *:not(.brand),body #forms .sub{font-family:'Gothic A1','Noto Sans JP',sans-serif!important}
-#forms>h3{font-size:17px!important}
+/* only the big headings of the settings panel use the tall lettering */
+aside>.step,aside h2,#forms>h3,#forms>#graphbox>h3,#forms>#combobox>h3{font-family:'tmrtall','Gothic A1','Noto Sans JP',sans-serif!important}
+aside h2{font-size:20px!important}
+aside>.step{font-size:17px!important}
+#forms>h3,#forms>#graphbox>h3,#forms>#combobox>h3{font-size:20px!important}
 #dtopbox h3,#ptopbox h3,#rbox h3,#forms .sub{font-size:13px!important}
 #bgm{position:fixed;right:12px;bottom:84px;z-index:60;font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0002;cursor:pointer}
 #bgm[aria-pressed=true]{background:#4a4f55;border-color:#4a4f55;color:#fff}
