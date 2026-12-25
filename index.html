@@ -893,7 +893,10 @@ const box=document.getElementById('bgmbox'),head=document.querySelector('header'
 const place=()=>{const f=wide.matches||scrollY>40;box.classList.toggle('float',f);document.body.classList.toggle('bgmfloat',f)};
 addEventListener('scroll',place,{passive:true});wide.addEventListener('change',place);place();
 /* soft tap sound on every button */
-let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('button,summary'))return;try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();const t=fx.currentTime,o=fx.createOscillator(),g=fx.createGain();o.frequency.setValueAtTime(720,t);o.frequency.exponentialRampToValueAtTime(430,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(fx.destination);o.start(t);o.stop(t+.08);window.__clicks=(window.__clicks||0)+1}catch(_){}},true);
+let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('button,summary'))return;try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();
+/* a small mouse-like click: two very short bursts of filtered noise (press, release) */
+if(!fx.tap){const n=Math.round(fx.sampleRate*.09),buf=fx.createBuffer(1,n,fx.sampleRate),d=buf.getChannelData(0),rate=fx.sampleRate;for(const[at,v]of[[0,1],[.055,.55]]){const a=Math.round(at*rate);for(let k=0;k<rate*.012;k++)d[a+k]=(Math.random()*2-1)*v*Math.exp(-k/(rate*.0018))}fx.tap=buf}
+const src=fx.createBufferSource(),f=fx.createBiquadFilter(),g=fx.createGain();src.buffer=fx.tap;f.type='bandpass';f.frequency.value=2600;f.Q.value=.9;g.gain.value=.6;src.connect(f);f.connect(g);g.connect(fx.destination);src.start();window.__clicks=(window.__clicks||0)+1}catch(_){}},true);
 document.addEventListener('visibilitychange',()=>{const h=document.hidden;if(au){h?au.pause():au.play()}if(ac){h?ac.suspend():ac.resume()}});
 window.__bgm={songs,state:()=>au?(au.paused?'paused':'running '+au.currentTime.toFixed(1)):ac&&ac.state,cur:()=>cur}})();
 </script>
