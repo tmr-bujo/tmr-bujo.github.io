@@ -440,7 +440,7 @@ function graphGeo(W,H){const x0=Math.max(24,W*.17),cw=(W-x0-3)/NC(),top=14,bot=H
 function week(k,cols,x,y,w,h,compact){const cw=w/cols.length;cols.forEach((n,i)=>{const cx=x+cw*i;k.fill(cx,y,cw-1,5,'#0000000d');k.text(n,cx+(cw-1)/2,y+2.6,2.6,n==='SUN'?'#c0504a':k.th.acc);
  if(n==='MEMO'){for(let j=1;y+6+j*5<=y+h;j++)k.line(cx,y+6+j*5,cx+cw-1,y+6+j*5);return}const todo=compact?11:19,hh=(h-6-todo)/19;
  for(let q=0;q<19;q++){k.text(q+6,cx+1.6,y+7+hh*(q+.5),Math.min(1.9,hh*.8),'#8b8680');k.line(cx,y+7+hh*(q+1),cx+cw-1,y+7+hh*(q+1),'#e0ddd8',.15)}
- for(let j=0;j<(compact?3:3);j++){const ty=y+h-todo+1+j*(compact?3.3:6);k.rect(cx,ty+.6,2,2);k.line(cx+3,ty+2.8,cx+cw-1,ty+2.8)}})}
+ for(let j=0;j<(compact?3:3);j++){const ty=y+h-todo+1+j*(compact?3.3:6);k.line(cx,ty+2.8,cx+cw-1,ty+2.8)}})}
 /* spacing for drawing by hand: [name, mm] and dimension lines [x1,y1,x2,y2] */
 function guide(f,W,H,m){const L=[],M=[],add=(n,v,seg)=>{L.push([n,v]);if(seg)M.push(seg)},h=(n,x,y,v)=>add(n,v,[x,y,x+v,y]),v=(n,x,y,d)=>add(n,d,[x,y,x,y+d]);
  if(TRACK.includes(f)&&H>W){vGuide(f,W,H,h,v);return{L,M}}
