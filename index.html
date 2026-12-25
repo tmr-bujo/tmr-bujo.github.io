@@ -803,15 +803,28 @@ function ui(){if(!S.cseed){S.cseed=true;if(!(S.combos||[]).some(c=>c.length)){S.
 for(const id of['w','h'])$(id).oninput=e=>{S[id]=+e.target.value;ui();render()};
 $('tcustom').oninput=e=>{S.tcolor=e.target.value;ui();render()};if(S.tcolor)$('tcustom').value=S.tcolor;$('custom').oninput=e=>{S.color=e.target.value;ui();render()};$('own').oninput=e=>{const cur=S.tp[S.ti];if(cur){cur.own=e.target.value;show('tp');render()}};$('habits').oninput=e=>{S.habits=e.target.value;render()};$('ritems').value=S.ritems;$('ritems').oninput=e=>{S.ritems=e.target.value;render()};$('rblank').checked=S.rblank;$('rblank').onchange=e=>{S.rblank=e.target.checked;ui();render()};
 async function sheets(ppm,each){await fonts();const list=printList(),p=layout();for(let i=0,n=0;i<list.length;i+=p.per,n++){each(sheet(list.slice(i,i+p.per),p,ppm),n,p);await new Promise(r=>setTimeout(r))}}
+/* iPhone and iPad browsers only preview a downloaded PDF, so hand the file to the share sheet (which has "save to Files").
+   The sheet needs a fresh tap, and building the PDF takes too long to count, hence the extra button. */
+function savePdf(doc,name){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ const file=ios&&window.File&&new File([doc.output('blob')],name,{type:'application/pdf'});
+ if(!file||!navigator.canShare||!navigator.canShare({files:[file]}))return doc.save(name);
+ document.getElementById('sharetip')?.remove();const d=document.createElement('div');d.id='sharetip';d.setAttribute('role','dialog');
+ d.style.cssText='position:fixed;inset:0;z-index:100;background:#0008;display:flex;align-items:center;justify-content:center;padding:24px';
+ d.innerHTML=`<div style="background:#fff;color:#2f2d2b;border-radius:10px;padding:20px;width:100%;max-width:320px;text-align:center;line-height:1.6;word-break:keep-all">
+ <b style="font-size:17px">PDF가 만들어졌어요</b><p style="margin:8px 0 14px;font-size:14px">아래 버튼을 누른 뒤 <b>파일에 저장</b>을 골라주세요</p>
+ <button type="button" id="shsave" style="width:100%;padding:12px;border:0;border-radius:6px;background:#2f2d2b;color:#fff;font-size:16px">파일에 저장하기</button>
+ <button type="button" id="shclose" style="width:100%;padding:10px;margin-top:8px;border:1px solid #c9cdd0;border-radius:6px;background:#fff">닫기</button></div>`;
+ document.body.append(d);d.querySelector('#shclose').onclick=()=>d.remove();
+ d.querySelector('#shsave').onclick=()=>navigator.share({files:[file]}).then(()=>d.remove(),e=>{if(e.name!=='AbortError'){d.remove();doc.save(name)}})}
 let downloads;const inClaude=!!(window.claude&&window.claude.use);
 if(inClaude)window.claude.use('downloads').then(d=>{downloads=d});
 $('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent=tr('만드는 중…');let msg='PDF 저장';
  try{let doc;await sheets(10,(cv,n,p)=>{const o=p.pw>p.ph?'l':'p';if(!n)doc=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:o,compress:true});else doc.addPage('a4',o);doc.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,p.pw,p.ph)});
-  if(inClaude){if(!downloads)throw new Error('no');await downloads.save({filename:'bullet-journal.pdf',data:doc.output('blob')})}else doc.save('bullet-journal.pdf')}
+  if(inClaude){if(!downloads)throw new Error('no');await downloads.save({filename:'bullet-journal.pdf',data:doc.output('blob')})}else savePdf(doc,'bullet-journal.pdf')}
  catch(e){msg='저장하지 못했어요. 다시 눌러주세요'}b.textContent=tr(msg);b.disabled=false};
 $('note').onclick=async()=>{const b=$('note');b.disabled=true;b.textContent=tr('만드는 중…');let msg='굿노트용 PDF';
  try{await fonts();let doc;for(const pg of printList()){const cv=paint(pg,9),g=geom(pg),o=g.W>g.H?'l':'p';if(!doc)doc=new jspdf.jsPDF({unit:'mm',format:[g.W,g.H],orientation:o,compress:true});else doc.addPage([g.W,g.H],o);doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,g.W,g.H);await new Promise(x=>setTimeout(x))}
-  if(inClaude){if(!downloads)throw new Error('no');await downloads.save({filename:'bullet-journal-note.pdf',data:doc.output('blob')})}else doc.save('bullet-journal-note.pdf')}
+  if(inClaude){if(!downloads)throw new Error('no');await downloads.save({filename:'bullet-journal-note.pdf',data:doc.output('blob')})}else savePdf(doc,'bullet-journal-note.pdf')}
  catch(e){msg='저장하지 못했어요. 다시 눌러주세요'}b.textContent=tr(msg);b.disabled=false};
 let bkI=0,bkSample=true,bkCache=new Map();
 let bkGridOn=false;
@@ -910,5 +923,23 @@ window.__bgm={songs,state:()=>au?(au.paused?'paused':'running '+au.currentTime.t
 <script>
 /* visitor count (GoatCounter, account yoy53): only on the public GitHub site */
 if(location.hostname==='tmr-bujo.github.io'){const c=document.createElement('script');c.async=true;c.src='https://gc.zgo.at/count.js';c.dataset.goatcounter='https://yoy53.goatcounter.com/count';document.body.append(c)}
+</script>
+<script>
+/* in-app browsers (Instagram, KakaoTalk ...) silently drop file downloads: say so instead of doing nothing */
+(()=>{const ua=navigator.userAgent;if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER\(inapp|\bLine\//i.test(ua))return;
+const ios=/iPhone|iPad|iPod/.test(ua),br=ios?'Safari':'Chrome';
+function tip(){let d=document.getElementById('iatip');if(!d){d=document.createElement('div');d.id='iatip';d.setAttribute('role','dialog');
+ d.style.cssText='position:fixed;inset:0;z-index:100;background:#0008;display:flex;align-items:center;justify-content:center;padding:24px';
+ d.innerHTML=`<div style="background:#fff;color:#2f2d2b;border-radius:10px;padding:20px;max-width:340px;font-size:15px;line-height:1.6;word-break:keep-all">
+ <b style="font-size:17px">앱 안에서는 PDF 저장이 안 돼요</b>
+ <p style="margin:10px 0">1. 오른쪽 위 <b>···</b> 를 누르고 <b>외부 브라우저에서 열기</b><br>2. ${br}에서 속지를 고른 뒤 <b>PDF 저장</b></p>
+ <p style="margin:0 0 12px;font-size:13px;color:#77736e">메뉴가 없으면 주소를 복사해 ${br}에 붙여넣어 주세요.<br>PDF can't be saved inside this app. Open this page in ${br}.</p>
+ <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="iacopy" style="padding:8px 12px;border:1px solid #c9cdd0;border-radius:6px;background:#fff">주소 복사</button><button type="button" id="iaok" style="padding:8px 14px;border:0;border-radius:6px;background:#2f2d2b;color:#fff">닫기</button></div></div>`;
+ document.body.append(d);d.querySelector('#iaok').onclick=()=>d.hidden=true,
+ d.querySelector('#iacopy').onclick=e=>{const b=e.currentTarget,url=location.origin+location.pathname,ok=()=>b.textContent='복사했어요';
+  const old=()=>{const t=document.createElement('textarea');t.value=url;d.append(t);t.select();document.execCommand('copy')&&ok();t.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(url).then(ok,old):old()}}
+ d.hidden=false;d.style.display='flex';d.querySelector('#iaok').onclick=()=>{d.hidden=true;d.style.display='none'}}
+document.addEventListener('click',e=>{if(e.target.closest('#save,#note,#bk-save,#bk-note')){e.preventDefault();e.stopImmediatePropagation();tip()}},true)})();
 </script>
 </body></html>
