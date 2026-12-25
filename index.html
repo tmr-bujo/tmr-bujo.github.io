@@ -898,9 +898,9 @@ let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest(
 if(!fx.tap){const n=Math.round(fx.sampleRate*.09),buf=fx.createBuffer(1,n,fx.sampleRate),d=buf.getChannelData(0),rate=fx.sampleRate;for(const[at,v]of[[0,1],[.055,.55]]){const a=Math.round(at*rate);for(let k=0;k<rate*.012;k++)d[a+k]=(Math.random()*2-1)*v*Math.exp(-k/(rate*.0018))}fx.tap=buf}
 const src=fx.createBufferSource(),f=fx.createBiquadFilter(),g=fx.createGain();src.buffer=fx.tap;f.type='bandpass';f.frequency.value=2600;f.Q.value=.9;g.gain.value=.6;src.connect(f);f.connect(g);g.connect(fx.destination);src.start();window.__clicks=(window.__clicks||0)+1}catch(_){}},true);
 document.addEventListener('visibilitychange',()=>{const h=document.hidden;if(au){h?au.pause():au.play()}if(ac){h?ac.suspend():ac.resume()}});
-/* page turn in the book view: three real recordings (Kenney RPG Audio, CC0), used in turn */
-const flips=[1,2,3].map(n=>{const a=new Audio('bgm/flip'+n+'.mp3');a.preload='auto';return a});
-window.__flip=()=>{const a=flips[(window.__flips||0)%3];window.__flips=(window.__flips||0)+1;a.currentTime=0;a.volume=.7;const p=a.play();p&&p.catch(()=>{})};
+/* page turn in the book view: a real recording (Kenney RPG Audio, CC0) */
+const flip=new Audio('bgm/flip2.mp3');flip.preload='auto';
+window.__flip=()=>{window.__flips=(window.__flips||0)+1;flip.currentTime=0;flip.volume=.7;const p=flip.play();p&&p.catch(()=>{})};
 window.__bgm={songs,state:()=>au?(au.paused?'paused':'running '+au.currentTime.toFixed(1)):ac&&ac.state,cur:()=>cur}})();
 </script>
 </body></html>
