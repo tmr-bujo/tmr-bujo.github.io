@@ -828,7 +828,7 @@ function bkDraw(dir){const list=pageList(),st=$('bk-stage');$('bk-grid').textCon
  const vert=cur.n>0&&list.slice(cur.i,cur.i+cur.n).every(isLand);st.classList.toggle('vert',vert);$('bk-prev').textContent=vert?'↑':'‹';$('bk-next').textContent=vert?'↓':'›';
  if(dir){st.classList.add(dir>0?'fl':'fr')}
  $('bk-pos').textContent=list.length?`${cur.i+1}${cur.n===2?'–'+(cur.i+2):''} / ${list.length}`:'0';$('bk-prev').disabled=!x;$('bk-next').disabled=x>=sp.length-1;bkInfo()}
-const bkGo=d=>{if(bkGridOn)return;const sp=bkSpreads(pageList()),n=sp[bkAt(sp,bkI)+d];if(n){bkI=n.i;bkDraw(d)}};
+const bkGo=d=>{if(bkGridOn)return;const sp=bkSpreads(pageList()),n=sp[bkAt(sp,bkI)+d];if(n){bkI=n.i;bkDraw(d);window.__flip&&window.__flip()}};
 const bkClose=()=>{$('book').hidden=true;document.body.style.overflow='';bkCache.clear();render()};
 $('peek').onclick=async()=>{const i=+$('peek').dataset.i;$('peek').hidden=true;await $('bookbtn').onclick();bkI=i;bkDraw()};
 $('bk-grid').onclick=()=>{bkGridOn=!bkGridOn;bkDraw()};$('bk-every').onclick=()=>{S.forms=Object.keys(FORMS);S.copies={};ui();bkDraw()};
@@ -893,11 +893,15 @@ const box=document.getElementById('bgmbox'),head=document.querySelector('header'
 const place=()=>{const f=wide.matches||scrollY>40;box.classList.toggle('float',f);document.body.classList.toggle('bgmfloat',f)};
 addEventListener('scroll',place,{passive:true});wide.addEventListener('change',place);place();
 /* soft tap sound on every button */
-let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('button,summary'))return;try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();
+let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('button,summary')||e.target.closest('#bk-prev,#bk-next'))return;try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();
 /* a small mouse-like click: two very short bursts of filtered noise (press, release) */
 if(!fx.tap){const n=Math.round(fx.sampleRate*.09),buf=fx.createBuffer(1,n,fx.sampleRate),d=buf.getChannelData(0),rate=fx.sampleRate;for(const[at,v]of[[0,1],[.055,.55]]){const a=Math.round(at*rate);for(let k=0;k<rate*.012;k++)d[a+k]=(Math.random()*2-1)*v*Math.exp(-k/(rate*.0018))}fx.tap=buf}
 const src=fx.createBufferSource(),f=fx.createBiquadFilter(),g=fx.createGain();src.buffer=fx.tap;f.type='bandpass';f.frequency.value=2600;f.Q.value=.9;g.gain.value=.6;src.connect(f);f.connect(g);g.connect(fx.destination);src.start();window.__clicks=(window.__clicks||0)+1}catch(_){}},true);
 document.addEventListener('visibilitychange',()=>{const h=document.hidden;if(au){h?au.pause():au.play()}if(ac){h?ac.suspend():ac.resume()}});
+/* soft paper rustle for turning a page in the book view */
+window.__flip=()=>{try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();const rate=fx.sampleRate,len=.32;
+ if(!fx.page){const n=Math.round(rate*len),buf=fx.createBuffer(1,n,rate),d=buf.getChannelData(0);let grain=1;for(let k=0;k<n;k++){if(k%Math.round(rate*.004)===0)grain=.35+Math.random()*.65;const p=k/n,env=Math.pow(Math.sin(Math.PI*Math.pow(p,.7)),1.6)+(p>.82?.5*Math.exp(-(p-.82)*40):0);d[k]=(Math.random()*2-1)*env*grain}fx.page=buf}
+ const t=fx.currentTime,src=fx.createBufferSource(),f=fx.createBiquadFilter(),g=fx.createGain();src.buffer=fx.page;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(3800,t+len);g.gain.value=.28;src.connect(f);f.connect(g);g.connect(fx.destination);src.start();window.__flips=(window.__flips||0)+1}catch(_){}};
 window.__bgm={songs,state:()=>au?(au.paused?'paused':'running '+au.currentTime.toFixed(1)):ac&&ac.state,cur:()=>cur}})();
 </script>
 </body></html>
