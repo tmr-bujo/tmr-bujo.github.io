@@ -386,7 +386,10 @@ function day(k,x,y,w,h,top0=0,m=1){const small=h<100,wd=S.lang==='en'?'S M T W T
  const n=small?3:5,row=small?5:top0?6:6.5;k.text(t('오늘 할 일','To do'),x,y+13,2.8,k.th.acc,'left');for(let i=0;i<n;i++){const q=y+16+row*i;k.rect(x,q+1,2.8,2.8);k.line(x+5,q+4,x+w,q+4)}
  const top=y+18+row*n,bot=y+h-(small?7:14),tw=small?-4:w*.42;if(!small){const hh=(bot-top-4)/18;k.text(t('시간 기록','Time log'),x,top+1.5,2.8,k.th.acc,'left');for(let i=0;i<18;i++){const q=top+4+hh*i;k.text(i+6,x+1.8,q+hh/2,Math.min(1.9,hh*.75),'#8b8680');k.line(x,q+hh,x+tw,q+hh,'#dcd9d4',.15)}k.line(x+4,top+4,x+4,bot,'#dcd9d4',.15)}
  k.text('Memo',x+tw+4,top+1.5,2.8,k.th.acc,'left');k.c.fillStyle='#00000040';for(let px=x+tw+5;px<x+w;px+=5)for(let py=top+6;py<bot;py+=5){k.c.beginPath();k.c.arc(px,py,.22,0,7);k.c.fill()}
- k.text(t('오늘의 한 줄','One line'),x,y+h-3,2.3,'#8b8680','left');k.line(x+18,y+h-2,x+w,y+h-2);if(!small){k.text(t('물','water')+'  ○○○○○○○○',x,y+h-9,2.6,'#3a3836','left');k.text(t('기분','mood')+'  ☺ ☻ ☹',x+w,y+h-9,2.8,'#3a3836','right')}}
+ k.text(t('오늘의 한 줄','One line'),x,y+h-3,2.3,'#8b8680','left');k.line(x+18,y+h-2,x+w,y+h-2);if(!small){k.text(t('물','water')+'  ○○○○○○○○',x,y+h-9,2.6,'#3a3836','left');k.text(t('기분','mood'),x+w-13.4,y+h-9,2.6,'#3a3836','right');[1,0,-1].forEach((m_,i)=>face(k,x+w-10.2+i*4.3,y+h-9,1.6,m_))}}
+/* mood faces drawn as lines: ☺ ☹ characters turn into colour emoji on iPhone */
+function face(k,x,y,r,mood){const c=k.c,col='#3a3836';c.strokeStyle=c.fillStyle=col;c.lineWidth=.22;c.beginPath();c.arc(x,y,r,0,7);c.stroke();for(const dx of[-.36,.36]){c.beginPath();c.arc(x+r*dx,y-r*.22,r*.11,0,7);c.fill()}
+ c.beginPath();if(mood>0)c.arc(x,y+r*.08,r*.48,.45,Math.PI-.45);else if(mood<0)c.arc(x,y+r*.78,r*.48,Math.PI+.55,2*Math.PI-.55);else{c.moveTo(x-r*.38,y+r*.38);c.lineTo(x+r*.38,y+r*.38)}c.stroke()}
 const clockR=(W,H)=>Math.min((W-12)/2,(H-50)/2);
 function clock(k,x,y,R,big){const c=k.c,o=(r,col,w)=>{c.beginPath();c.arc(x,y,r,0,7);c.strokeStyle=col;c.lineWidth=w;c.stroke()};o(R,'#55524f',.3);o(R*.22,'#8e8a85',.22);
  for(let h=0;h<24;h++){const a=h/24*Math.PI*2-Math.PI/2,co=Math.cos(a),si=Math.sin(a);k.line(x+co*R*.22,y+si*R*.22,x+co*R,y+si*R,h%6?'#dcd9d4':'#a9a5a0',h%6?.15:.22);
@@ -533,7 +536,7 @@ function sample_(cv,pg,ppm){const G_=geom(pg),cut=cutOf(pg),W=G_.W,H=G_.HH+cut;R
   else if(id==='thanks')[L('맑은 날씨','sunny day'),L('맛있는 점심','good lunch')].forEach((s_,j)=>say(s_,x+5,y+hh/3*(j+.55),2.8,'left',ink,w-6));else if(id==='mtrk'){const g=mtGeo(w,hh);for(let i=0;i<g.n;i++){const px=x+(g.bw+2)*(i%g.cols),py=y+g.bh*Math.floor(i/g.cols),q=g.bw/7,r=(g.bh-4.6)/5;for(let d=0;d<18;d++)if(on(d,i))box(px+q*(d%7)+.2,py+3.4+r*Math.floor(d/7)+.2,q-.4,r-.4,i)}}else if(id==='habit'){const lw=w*.38,cw=(w-lw)/7,n=Math.max(2,Math.min(8,Math.floor((hh-3)/4))),rh=(hh-3)/n;for(let j=0;j<n;j++){if(!S.habits.trim()&&j<4)say([L('기상 7시','up at 7'),L('물 1.5L','water'),L('스트레칭','stretch'),L('독서 10분','read')][j],x,y+3+rh*(j+.5),2.3,'left',ink,lw-1);for(let i=0;i<7;i++)if(j<4&&on(i+1,j)){c.beginPath();c.arc(x+lw+cw*(i+.5),y+3+rh*(j+.5),Math.min(cw,rh)*.3,0,7);c.fillStyle='#8a9bb0';c.fill()}}}
   else if(id==='graph'){const gh=hh-6.6,cw=(w-4)/31;gitems().forEach((it,q)=>line([...Array(18)].map((_,d)=>[x+4+cw*(d+.5),y+gh*(1-(.12+.76*(((Math.sin(d*.6+q*2)+Math.sin(d*.23*(q+1))+2)/4+q*.21)%1)))]),GC[q]))}
   else if(id==='quote')say(L('천천히 가도 괜찮아','slow is fine'),x+7,y+3,3,'left',ink,w-8)}}
- else if(f==='keyblank'){const{nc,cw,rh}=keyGeo(W,H);[['•',L('할 일','task')],['♥',L('좋았던 일','joy')],['$',L('지출','spent')],['♪',L('들은 노래','music')]].forEach((a,i)=>{say(a[0],3+(rh-2)/2,15+rh*(i+.5),4,'center');say(a[1],rh+7,15+rh*(i+.5),3.2)})}
+ else if(f==='keyblank'){const{nc,cw,rh}=keyGeo(W,H);[['•',L('할 일','task')],['♡',L('좋았던 일','joy')],['$',L('지출','spent')],['♪',L('들은 노래','music')]].forEach((a,i)=>{say(a[0],3+(rh-2)/2,15+rh*(i+.5),4,'center');say(a[1],rh+7,15+rh*(i+.5),3.2)})}
  c.restore()}
 /* 세로 트래커: 날짜가 위에서 아래로 */
 const vGeo=(f,W,H)=>{const x0=11.5,top=f==='timeline'?31:18,bot=H-({habit:12,screen:13,timeline:11}[f]||3),rh=(bot-top)/31,w=W-x0-2.5,g={x0,top,bot,rh,w};
