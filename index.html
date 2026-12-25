@@ -144,6 +144,8 @@ aside>.step{font-size:17px!important}
 #bgm[aria-pressed=true]{background:#4a4f55;border-color:#4a4f55;color:#fff}
 #bgmbox.float{position:fixed;left:auto;right:8px;top:7px}
 body.bgmfloat #tabs{padding-right:104px}
+/* stay out of the way of the book view's buttons and of a pinch-zoomed screen */
+body:has(#book:not([hidden])) #bgmbox,body.zoomed #bgmbox{display:none}
 @media print{#bgmbox{display:none}}
 </style>
 </head><body>
@@ -892,7 +894,8 @@ document.getElementById('bgmnext').onclick=skip;
 /* the controls sit at the very top; once the header scrolls away (or on wide screens) they stay in the top corner */
 const box=document.getElementById('bgmbox'),head=document.querySelector('header'),wide=matchMedia('(min-width:761px),(min-width:600px) and (orientation:landscape)');
 const place=()=>{const f=wide.matches||scrollY>40;box.classList.toggle('float',f);document.body.classList.toggle('bgmfloat',f)};
-addEventListener('scroll',place,{passive:true});wide.addEventListener('change',place);place();
+addEventListener('scroll',place,{passive:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>document.body.classList.toggle('zoomed',visualViewport.scale>1.05));wide.addEventListener('change',place);place();
 /* soft tap sound on every button */
 let fx;document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('button,summary')||e.target.closest('#bk-prev,#bk-next'))return;try{fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();
 /* a small mouse-like click: two very short bursts of filtered noise (press, release) */
