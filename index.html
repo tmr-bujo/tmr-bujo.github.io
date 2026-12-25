@@ -904,4 +904,8 @@ const flip=new Audio('bgm/flip2.mp3');flip.preload='auto';
 window.__flip=()=>{window.__flips=(window.__flips||0)+1;flip.currentTime=0;flip.volume=.7;const p=flip.play();p&&p.catch(()=>{})};
 window.__bgm={songs,state:()=>au?(au.paused?'paused':'running '+au.currentTime.toFixed(1)):ac&&ac.state,cur:()=>cur}})();
 </script>
+<script>
+/* visitor count (GoatCounter, account yoy53): only on the public GitHub site */
+if(location.hostname==='tmr-bujo.github.io'){const c=document.createElement('script');c.async=true;c.src='https://gc.zgo.at/count.js';c.dataset.goatcounter='https://yoy53.goatcounter.com/count';document.body.append(c)}
+</script>
 </body></html>
