@@ -1262,4 +1262,9 @@ body .gnote #wtime:not([hidden]){margin-top:12px}
 body #forms>h3{border-top:1px solid #d5d7d9;padding-top:12px;margin-top:16px}
 body #forms>h3:first-child{border-top:0;padding-top:0;margin-top:0}
 </style>
+<style>/* combo and tracker pages show at the same size as the rest, never taller than the screen */
+@media (min-width:800px){
+body #preview:not(.one) figure.myfig:not(.land){grid-column:auto}
+body #preview:not(.one) figure canvas{width:auto;max-width:100%;max-height:calc(100vh - 230px);margin:0 auto}}
+</style>
 </body></html>
