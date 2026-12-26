@@ -454,7 +454,7 @@ function comboRects(i,W,H){if(!S.ccols){const a=(S.combos[i]||[]).filter(id=>BLO
 const dtopH=(f,H)=>f==='daily'&&S.dtop!=='none'?9:0;
 const pjCal=(k,W)=>dayTop(k,S.ppos==='l'?3:W-30,3,27,18,S.pmonth,true);
 function dayTop(k,x,y,w,h,m,cal){if(!cal&&S.dtop==='clock'){const R=h/2-2.6;clock(k,x+w/2,y+h/2,R,false);return}
- if(cal&&!m){const cw=w/7,top=y+6.4,rh=(h-6.4)/5;k.text('______ / ______',x,y+1.2,2.4,'#8b8680','left',w);dows().forEach((n,i)=>k.text(n,x+cw*(i+.5),y+4.4,1.8,'#8b8680'));for(let i=0;i<=5;i++)k.line(x,top+rh*i,x+w,top+rh*i,'#d2cfca',.12);for(let i=0;i<=7;i++)k.line(x+cw*i,top,x+cw*i,y+h,'#d2cfca',.12);return}
+ if(!m){const cw=w/7,top=y+(cal?6.4:3.6),rh=(y+h-top)/5;if(cal)k.text('______ / ______',x,y+1.2,2.4,'#8b8680','left',w);dows().forEach((n,i)=>k.text(n,x+cw*(i+.5),top-2,1.8,'#8b8680'));for(let i=0;i<=5;i++)k.line(x,top+rh*i,x+w,top+rh*i,'#d2cfca',.12);for(let i=0;i<=7;i++)k.line(x+cw*i,top,x+cw*i,y+h,'#d2cfca',.12);return}
  const cw=w/7,rows=Math.ceil(((dw(m,1)-S.start+7)%7+nd(m))/7),rh=(h-4)/(rows+1),off=(dw(m,1)-S.start+7)%7;k.text(mname(m),x,y+1.6,2.8,k.th.acc,'left');
  dows().forEach((n,i)=>k.text(n,x+cw*(i+.5),y+2.5+rh*.5+1.5,1.8,'#8b8680'));for(let d=1;m&&d<=nd(m);d++){const p=off+d-1;k.text(d,x+cw*(p%7+.5),y+4+rh*(Math.floor(p/7)+1.5),Math.min(2.2,rh*.85),red(m,d)?'#c0504a':'#3a3836')}
 }
