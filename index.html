@@ -363,7 +363,7 @@ const DRAW={
   dows().forEach((n,j)=>k.text(n,3+cw*(j+.5),19,2.6,k.th.acc));for(let i=0;i<=7;i++)k.line(3+cw*i,top,3+cw*i,bot);for(let r=0;r<=rows;r++)k.line(3,top+rh*r,right,top+rh*r);
   for(let d=1;m&&d<=nd(m);d++){const p=off+d-1;k.text(d,3+cw*(p%7)+1,top+rh*Math.floor(p/7)+2.4,2.6,red(m,d)?'#c0504a':'#3a3836','left')}},
  week1(k,W,H){wkSet('week1');k.title('Weekly',3,8,5,W*.4);k.text('___ / ___ – ___ / ___',W-3,9,2.6,'#8b8680','right',W*.5);if(WK.rows){weekRows(k,['SUN','MON','TUE','WED','THU','FRI','SAT','MEMO'],3,13,W-6,H-16);return}if(W>H){week(k,['SUN','MON','TUE','WED','THU','FRI','SAT','MEMO'],3,14,W-6,H-17,true);return}week(k,['SUN','MON','TUE','WED'],3,14,W-6,(H-18)/2-1,true);week(k,['THU','FRI','SAT','MEMO'],3,14+(H-18)/2+1,W-6,(H-18)/2-1,true)},
- week2(k,W,H,p){wkSet('week2');if(!p){k.title('Weekly',3,8,5);k.text('___ / ___ – ___ / ___',W-3,9,2.6,'#8b8680','right',W*.5)}else{k.text(t('이번 주 목표','This week'),3,8,3,k.th.acc,'left');k.line(28,10,W-3,10)}
+ week2(k,W,H,p){wkSet('week2');if(!p){k.title('Weekly',3,8,5);k.text('___ / ___ – ___ / ___',W-3,9,2.6,'#8b8680','right',W*.5)}
   if(WK.rows){weekRows(k,p?['THU','FRI','SAT','MEMO']:['SUN','MON','TUE','WED'],3,14,W-6,H-17);return}week(k,p?['THU','FRI','SAT','MEMO']:['SUN','MON','TUE','WED'],3,14,W-6,H-18,false)},
  hgraph(k,W,H,m){if(H>W)return PORT.hgraph(k,W,H,m);k.title(mname(m)+' Habit & Graph',2.5,5,4,W*.7);const g=hgGeo(W,H),{x0,cw,top,rows,rh,gt,gb}=g,n=nd(m),[a0,b0]=RNG,z=Math.min(b0,n),cnt=z-a0+1,names=S.habits.split('\n').filter(s=>s.trim()),gh=gb-gt;
   for(let d=a0;d<=z;d++){const x=x0+cw*(d-a0+.5);k.text(d,x,9,Math.min(2.2,cw*.6),red(m,d)?'#c0504a':'#3a3836');if(m)k.text('SMTWTFS'[dw(m,d)],x,11.8,1.7,'#8b8680')}
@@ -797,7 +797,7 @@ function holeSide(pg){if(!S.hole)return'';if(S.hole!=='auto')return S.hole;if(pg
 function geom(pg){const[w,h]=dims(),land=isLand(pg),FW=land?h:w,FH=land?w:h,split=false,side=holeSide(pg),m=side?+S.holew||10:0,W=land?FW:FW-m,H=land?FH-m:FH,dx=!land&&side==='l'?m:0,dy=land&&side==='r'?m:0;return{W,H,FW,FH,dx,dy,side,m,land,split,HH:split?H/2:H}}
 function dims(){const w=Math.min(210,Math.max(60,+S.w||95))-6,h=Math.min(297,Math.max(80,+S.h||147.5))-10;return[w,h]}
 const CUT={tripplan:12,travel:12,year:11,year2:11,month:13,week1:11,week2:11,daily:10,clock:13,habit:7.5,hgraph:7.5,graph:7.5,sleep:7.5,study:7.5,screen:7.5,timeline:7.5,mini:11,reading:12,pixels:10,days100:14,film:12,awards:12,diary:12,quotes:12,eisen:13,hobby:13,quad:13,dump:14,mandal:12,bucket:13,keybasic:12,keyblank:12,combo:6};
-const cutOf=pg=>S.notitle&&!(pg.f==='week2'&&pg.arg)&&!(pg.f==='daily'&&S.dtop!=='none')?CUT[pg.f]||0:0;
+const cutOf=pg=>S.notitle&&!(pg.f==='daily'&&S.dtop!=='none')?CUT[pg.f]||0:0;
 /* page (printed) language can differ from the site language */
 function inPL(fn){const u=S.lang,p=S.plang||(u==='zh'?'en':u);if(p===u)return fn();S.ui=u;S.lang=p;try{return fn()}finally{S.lang=u;delete S.ui}}
 function paint(pg,ppm){return withG(pg,()=>inPL(()=>paint_(pg,ppm)))}
