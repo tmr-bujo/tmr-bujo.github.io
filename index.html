@@ -229,7 +229,7 @@ const GROUPS={'기본':{keybasic:'기호표 (기본 기호)',keyblank:'기호표
  '아이디어':{eisen:'아이젠하워 매트릭스',hobby:'5가지 취미',quad:'4분면 지도',dump:'브레인 덤프',mandal:'만다라트',bucket:'버킷리스트',free:'빈 페이지'}};
 const FORMS=Object.assign({},...Object.values(GROUPS));
 const LAND=['gantt','hgraph','graph','habit','sleep','study','screen','timeline'];
-const S={w:95,h:147.5,color:'#ffffff',pattern:'none',theme:'basic',forms:['year','month','habit','week1'],months:[1],orient:{},combos:[[]],ci:0,gx:[],gi:0,tp:null,ti:0,tpid:0,cseed:false,notrack:false,ccols:1,dtop:'none',t0:6,t1:24,mev:false,ymemo:false,dtodo:'top',notitle:false,items:['mood','energy','sleep'],own:'',gstyle:'band',all:false,guide:false,sample:false,lang:'ko',plang:'',start:0,habits:'',ritems:'',rblank:false,tcolor:'',dpos:'r',ptop:'none',ppos:'r',pmonth:1,ctop:'none',cpos:'r',cmonth:1,copies:{}};
+const S={w:95,h:147.5,color:'#ffffff',pattern:'none',theme:'basic',forms:['year','month','habit','week1','daily'],months:[1],orient:{},combos:[[]],ci:0,gx:[],gi:0,tp:null,ti:0,tpid:0,cseed:false,notrack:false,ccols:1,dtop:'none',t0:6,t1:24,mev:false,ymemo:false,dtodo:'top',notitle:false,items:['mood','energy','sleep'],own:'',gstyle:'band',all:false,guide:false,sample:false,lang:'ko',plang:'',start:0,habits:'',ritems:'',rblank:false,tcolor:'',dpos:'r',ptop:'none',ppos:'r',pmonth:1,ctop:'none',cpos:'r',cmonth:1,copies:{}};
 let FRESH=true;try{const v=localStorage.getItem('kankan');FRESH=!v;Object.assign(S,JSON.parse(v||'{}'))}catch(e){}
 /* first visit: three tracker pages ready to use (habit, graph, both), graph items left blank */
 if(FRESH)S.forms=['year','month','habit','graph','hgraph','week1'];
