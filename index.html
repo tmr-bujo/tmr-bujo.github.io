@@ -560,8 +560,7 @@ const wrGeo=(h,n,w)=>{const rh=h/n,nt=S.wblank?0:rh>=26?3:rh>=18?2:rh>=13?1:0,st
 function weekRows(k,cols,x,y,w,h){const g=wrGeo(h,cols.length,w);
  cols.forEach((n,i)=>{const py=y+g.rh*i;k.fill(x,py+.6,8,g.rh-1.2,'#0000000d');k.text(n,x+4,py+g.rh/2,2.3,n==='SUN'?'#c0504a':k.th.acc);
   if(n==='MEMO'&&!S.wblank){for(let j=1;j*5<g.rh-1;j++)k.line(x+9,py+j*5,x+w,py+j*5)}
-  else if(!S.wblank){hrs().forEach((v,q)=>{k.text(hlb(v),g.x0+g.cw*(q+.5),py+2.1,Math.min(1.9,g.cw*.6),'#8b8680');if(q)k.line(g.x0+g.cw*q,py+3.8,g.x0+g.cw*q,py+3.8+g.gh,'#e0ddd8',.15)});
-   k.line(x+9,py+3.8+g.gh,x+w,py+3.8+g.gh,'#e0ddd8',.15);for(let j=1;j<g.nt;j++)k.line(x+9,py+3.8+g.gh+g.step*j,x+w,py+3.8+g.gh+g.step*j)}
+  else if(!S.wblank){hrs().forEach((v,q)=>{k.text(hlb(v),g.x0+g.cw*(q+.5),py+2.1,Math.min(1.9,g.cw*.6),'#8b8680');if(q)k.line(g.x0+g.cw*q,py+3.8,g.x0+g.cw*q,py+3.8+g.gh,'#e0ddd8',.15)});}
   k.line(x,py+g.rh,x+w,py+g.rh)})}
 function week(k,cols,x,y,w,h,compact){const cw=w/cols.length;cols.forEach((n,i)=>{const cx=x+cw*i;k.fill(cx,y,cw-1,5,'#0000000d');k.text(n,cx+(cw-1)/2,y+2.6,2.6,n==='SUN'?'#c0504a':k.th.acc);
  if(S.wblank){if(i)k.line(cx-.5,y+6,cx-.5,y+h,'#d2cfca',.16);return}
@@ -575,7 +574,7 @@ function guide(f,W,H,m){const L=[],M=[],add=(n,v,seg)=>{L.push([n,v]);if(seg)M.p
  if(f==='year'){const nc=W>H?4:2,c=(W-6-3*(nc-1))/nc,rh=(H-16)/(12/nc);add('좌우 여백',3,[0,H/2,3,H/2]);h('달 하나 가로',3,14+rh,c);v('달 하나 세로',W/2,14,rh);add('요일 한 칸',c/7)}
  else if(f==='year2'){const{cw:c,rh}=y2Geo(W,H);h('달 하나 가로',3,15+rh,c);v('달 하나 세로',W/2,15,rh);add('날짜 가로 간격',c/7);add('날짜 줄 간격',(rh-(rh<30?11:12.5)-1.5)/6)}
  else if(f==='month'){const{cw:c,rh}=monthGeo(W,H,m);v('제목 아래 첫 줄',W*.5,0,22);h('요일 한 칸 가로',3,22+rh,c);v('주 한 칸 세로',3+c,22,rh);add('좌우 여백',3)}
- else if(S.wrows&&(f==='week1'||f==='week2')){const one=f==='week1',y0=one?13:14,g=wrGeo(H-(one?16:17),one?8:4,W-6);v('요일 한 칸 세로',W*.6,y0,g.rh);if(!S.wblank){h('시간 한 칸 가로',g.x0,y0+3.8,g.cw);if(g.nt)v('할 일 줄 간격',W*.35,y0+3.8+g.gh,g.step)}v('제목 아래 시작',W-8,0,y0)}
+ else if(S.wrows&&(f==='week1'||f==='week2')){const one=f==='week1',y0=one?13:14,g=wrGeo(H-(one?16:17),one?8:4,W-6);v('요일 한 칸 세로',W*.6,y0,g.rh);if(!S.wblank){h('시간 한 칸 가로',g.x0,y0+3.8,g.cw)}v('제목 아래 시작',W-8,0,y0)}
  else if(f==='week1'&&W>H){const c=(W-6)/8;h('요일 칸 가로',3,14,c);v('시간 한 줄',3+c,21,wkGeo(H-17,true).hh);v('제목 아래 시작',W-8,0,14)}
  else if(f==='week1'){const c=(W-6)/4,bh=(H-18)/2-1;h('요일 칸 가로',3,14,c);v('위아래 한 묶음',W/2,14,bh);v('시간 한 줄',3+c,21,wkGeo(bh,true).hh);v('제목 아래 시작',W-8,0,14)}
  else if(S.wblank&&(f==='week1'||f==='week2')){h('요일 칸 가로',3,14,(W-6)/(f==='week1'&&W>H?8:4));v('제목 아래 시작',W-8,0,14)}
