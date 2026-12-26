@@ -864,15 +864,15 @@ function placeHabits(HB,fb){const inCombo=!S.nocombo&&(S.combos[S.ci]||[]).some(
 /* each group keeps its page options in its own sticky note, one index tab per page */
 const NOTE={};
 function note(key,after,box,list){let n=NOTE[key];if(!n){n=NOTE[key]=document.createElement('div');n.className='gnote gn-'+key;n.innerHTML=`<div class="chips ntabs" id="tabs-${key}"></div><div class="cnote"></div>`}
- $('forms').querySelector(after).after(n);n.lastElementChild.append(...box);const on=list.filter(t=>S.forms.includes(t[0]));n.hidden=!on.length;if(!on.length)return null;
+ $('forms').querySelector(after).after(n);n.lastElementChild.append(...box);const on=list.filter(t=>S.forms.includes(t[0]));n.hidden=!on.length;if(!on.length){n.firstElementChild.textContent='';return null}
  const cur=on.some(t=>t[0]===S['tab_'+key])?S['tab_'+key]:on[0][0];chips('tabs-'+key,on,k=>k===cur,k=>{S['tab_'+key]=k;show(k)});return cur}
 function groupNotes(){const only=(e,v)=>{e.hidden=!v;const l=e.previousElementSibling;if(l&&l.matches('p.bar'))l.hidden=!v};
- const m=note('m','#g0',[MBX],[['year2','연간 2쪽'],['month','월간']]);MBX.hidden=!m;if(m){only($('ymemo'),m==='year2');only($('mev'),m==='month')}
- const w=note('w','#g1',[WBX],[['week1','위클리 1쪽'],['week2','위클리 2쪽']]);WBX.hidden=!w;
+ const m=note('m','#g1',[MBX],[['year2','연간 2쪽'],['month','월간']]);MBX.hidden=!m;if(m){only($('ymemo'),m==='year2');only($('mev'),m==='month')}
+ const w=note('w','#g2',[WBX],[['week1','위클리 1쪽'],['week2','위클리 2쪽']]);WBX.hidden=!w;
  let wt=WBX.querySelector('#wtime');if(!wt){wt=document.createElement('div');wt.id='wtime';wt.innerHTML='<p class="bar">시간 기록 시작</p><div class="chips" id="wt0"></div><p class="bar">시간 기록 끝</p><div class="chips" id="wt1"></div>';WBX.append(wt)}
  if(w){for(const f of['week1','week2'])$('wk-'+f).hidden=f!==w;wt.hidden=!!S.wk[w].blank;
   chips('wt0',[0,4,5,6,7,8,12].map(h=>[h,h+'시']),h=>h===S.t0,h=>S.t0=h);chips('wt1',[[22,'밤 10시'],[24,'밤 12시'],[26,'새벽 2시'],[28,'새벽 4시']],h=>h===S.t1,h=>S.t1=h)}
- const d=note('d','#g2',[TBX,DT],[['daily','하루 1쪽'],['daily2','이틀 1쪽']]);
+ const d=note('d','#g3',[TBX,DT],[['daily','하루 1쪽'],['daily2','이틀 1쪽']]);
  /* a time block in a combo page needs the hour range even without a daily page */
  const lone=!d&&!(w&&['week1','week2'].some(f=>S.forms.includes(f)&&!S.wk[f].blank))&&!S.nocombo&&S.combos.flat().includes('time');
  if(lone){const n=NOTE.d;n.hidden=false;$('tabs-d').textContent=''}
@@ -1248,7 +1248,7 @@ body #forms #ctabs button.tadd,body #forms #tpages button.tadd{min-width:32px;fo
 .gnote .ntabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin:0;padding:0 4px;position:relative;z-index:1}
 .gnote .ntabs button{margin:0;border:0!important;border-radius:11px 11px 0 0;padding:7px 11px 6px;font-size:12.5px;font-weight:800;background:#faf9f8!important;color:#777!important;box-shadow:inset 0 -3px 5px #0000000d}
 .gnote .ntabs button[aria-pressed=true]{background:var(--note)!important;color:#2f2d2b!important;padding-top:10px;box-shadow:none}
-.gn-m{--note:#eedcdc}.gn-w{--note:#e3ddee}.gn-d{--note:#f0e2d0}
+.gnote{--note:#e8e9ea}
 body .gnote .cnote{background:var(--note);padding:12px 11px 14px;border-radius:3px;box-shadow:0 1px 2px #0000001a,0 7px 12px -5px #00000033}
 body .gnote .cnote>div{background:none!important;margin:0!important;padding:0!important;box-shadow:none;border-radius:0}
 body .gnote .cnote>div+div:not([hidden]){margin-top:12px!important}
@@ -1257,5 +1257,9 @@ body .gnote #mbox>h3,body .gnote #wbox h3,body .gnote #tbox>h3{display:none}
 body .gnote p.bar{border:0;padding:0;margin:8px 0 4px}
 body .gnote p.bar:first-of-type{margin-top:0}
 body .gnote #wtime:not([hidden]){margin-top:12px}
+</style>
+<style>/* a clear line between form groups */
+body #forms>h3{border-top:1px solid #d5d7d9;padding-top:12px;margin-top:16px}
+body #forms>h3:first-child{border-top:0;padding-top:0;margin-top:0}
 </style>
 </body></html>
