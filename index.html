@@ -1082,7 +1082,7 @@ document.getElementById('guide-x').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close();
  const ds=e.target.dataset||{};
  if(ds.t){for(const b of d.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===ds.t);d.querySelector('#g-all').hidden=ds.t!=='all';d.querySelector('#g-one').hidden=ds.t!=='one';return}
- if(Q[ds.c]){addOne(Q[ds.c],ds.o);d.close();ui();render();setTimeout(()=>{const f=[...document.querySelectorAll('#preview figure')].pop();if(f)f.scrollIntoView({behavior:'smooth',block:'center'})},600);return}
+ if(Q[ds.c]){addOne(Q[ds.c],ds.o);d.close();ui();render();setTimeout(()=>{const f=document.querySelector('#preview figure[data-f="combo"][data-arg="'+S.ci+'"]');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})},600);return}
 const g=P[e.target.dataset&&e.target.dataset.g];if(!g)return;
  use(g);d.close();ui();render();
  const pv=document.getElementById('preview');if(matchMedia('(min-width:761px),(min-width:600px) and (orientation:landscape)').matches)pv.scrollTop=0;else setTimeout(()=>pv.scrollIntoView({behavior:'smooth'}),250)});
