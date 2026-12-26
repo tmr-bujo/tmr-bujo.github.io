@@ -999,30 +999,42 @@ document.addEventListener('click',e=>{if(e.target.closest('#save,#note,#bk-save,
 #ask-state{margin:8px 0;font:400 13px/1.6 'Gothic A1','Noto Sans JP',sans-serif;color:#8b8680;min-height:1.6em}
 #ask-alt{display:block;font-size:13px;color:#4f6478;margin-bottom:8px}#ask-alt[hidden]{display:none}
 #ask-send{display:block;width:100%;padding:11px;background:#2f2d2b;color:#fff;border:0;border-radius:3px;cursor:pointer;font-family:tmrtall,'Gothic A1','Noto Sans JP',sans-serif;font-size:17px;font-weight:800}#ask-send:disabled{opacity:.5}</style>
-<dialog id="guide-dlg" aria-label="조합 가이드"><div class="ask-top"><b>조합 가이드</b><button type="button" id="guide-x">닫기</button></div><p class="lead">나와 가까운 유형을 골라보세요. 담은 뒤에 마음대로 빼고 더하면 돼요.</p><article><h3>가볍게 시작하기</h3><p class="who">불렛저널이 처음이라면</p><p class="pages">월간 · 위클리 1쪽 · 해빗 · 할 일과 메모</p><p class="how">한 달만 써보고, 빈칸이 남는 페이지는 다음 달에 빼요.</p><button type="button" data-g="light">이대로 담기</button></article><article><h3>공부·시험 준비</h3><p class="who">수험생, 시험 기간인 학생</p><p class="pages">월간(주요 일정) · 위클리 · 데일리 · 공부 · 수면</p><p class="how">시험일은 월간에, 오늘 할 분량은 데일리에 적어요.</p><button type="button" data-g="study">이대로 담기</button></article><article><h3>일·프로젝트 관리</h3><p class="who">직장인, 팀 과제가 많은 사람</p><p class="pages">월간(주요 일정) · 위클리 2쪽 · 간트 차트 · 3가지·시간·메모</p><p class="how">마감은 간트 차트에, 매일 꼭 할 3가지만 골라요.</p><button type="button" data-g="work">이대로 담기</button></article><article><h3>습관 만들기</h3><p class="who">운동, 물 마시기, 일찍 자기를 챙기고 싶다면</p><p class="pages">월간 · 해빗 · 그래프 · 100일 챌린지</p><p class="how">처음엔 항목을 3개만 적어요. 많으면 금방 지쳐요.</p><button type="button" data-g="habit">이대로 담기</button></article><article><h3>기록·일기</h3><p class="who">계획보다 남기는 게 좋은 사람</p><p class="pages">연간 · 월간 · 한 줄 일기 · 문장 수집 · 필름 · Year in Pixels</p><p class="how">하루 한 줄이면 충분해요. 빠진 날은 비워둬요.</p><button type="button" data-g="diary">이대로 담기</button></article><article><h3>독서 기록</h3><p class="who">읽은 책을 모아두고 싶다면</p><p class="pages">월간 · 북 트래커 · 독서 타임라인 · 문장 수집</p><p class="how">읽은 날은 월간에 표시하고, 좋은 문장은 따로 옮겨요.</p><button type="button" data-g="book">이대로 담기</button></article><p class="lead">담으면 지금 고른 양식은 바뀌어요. 크기·색·달은 그대로예요.</p></dialog>
+<dialog id="guide-dlg" aria-label="조합 가이드"><div class="ask-top"><b>조합 가이드</b><button type="button" id="guide-x">닫기</button></div><p class="lead">나와 가까운 유형을 골라보세요. 담은 뒤에 마음대로 빼고 더하면 돼요.</p><article><h3>가볍게 시작하기</h3><p class="who">불렛저널이 처음이라면</p><p class="pages">월간 · 위클리 1쪽 · 해빗 · 할 일과 메모</p><div class="shots" data-s="light"></div><p class="how">한 달만 써보고, 빈칸이 남는 페이지는 다음 달에 빼요.</p><button type="button" data-g="light">이대로 담기</button></article><article><h3>공부·시험 준비</h3><p class="who">수험생, 시험 기간인 학생</p><p class="pages">월간(주요 일정) · 위클리 · 데일리 · 공부 · 수면</p><div class="shots" data-s="study"></div><p class="how">시험일은 월간에, 오늘 할 분량은 데일리에 적어요.</p><button type="button" data-g="study">이대로 담기</button></article><article><h3>일·프로젝트 관리</h3><p class="who">직장인, 팀 과제가 많은 사람</p><p class="pages">월간(주요 일정) · 위클리 2쪽 · 간트 차트 · 3가지·시간·메모</p><div class="shots" data-s="work"></div><p class="how">마감은 간트 차트에, 매일 꼭 할 3가지만 골라요.</p><button type="button" data-g="work">이대로 담기</button></article><article><h3>습관 만들기</h3><p class="who">운동, 물 마시기, 일찍 자기를 챙기고 싶다면</p><p class="pages">월간 · 해빗 · 그래프 · 100일 챌린지</p><div class="shots" data-s="habit"></div><p class="how">처음엔 항목을 3개만 적어요. 많으면 금방 지쳐요.</p><button type="button" data-g="habit">이대로 담기</button></article><article><h3>기록·일기</h3><p class="who">계획보다 남기는 게 좋은 사람</p><p class="pages">연간 · 월간 · 한 줄 일기 · 문장 수집 · 필름 · Year in Pixels</p><div class="shots" data-s="diary"></div><p class="how">하루 한 줄이면 충분해요. 빠진 날은 비워둬요.</p><button type="button" data-g="diary">이대로 담기</button></article><article><h3>독서 기록</h3><p class="who">읽은 책을 모아두고 싶다면</p><p class="pages">월간 · 북 트래커 · 독서 타임라인 · 문장 수집</p><div class="shots" data-s="book"></div><p class="how">읽은 날은 월간에 표시하고, 좋은 문장은 따로 옮겨요.</p><button type="button" data-g="book">이대로 담기</button></article><p class="lead">담으면 지금 고른 양식은 바뀌어요. 크기·색·달은 그대로예요.</p></dialog>
 <style>
 header button#guide-open{display:block;margin-top:14px;padding:8px 14px;background:#fff;color:#2f2d2b;border:1px solid #cfd1d1;border-radius:3px;cursor:pointer;font:800 13.5px 'Gothic A1','Noto Sans JP',sans-serif;text-align:left}
 header button#guide-open::after{content:' →'}
 @media(min-width:600px) and (orientation:landscape) and (max-height:500px){header button#guide-open{margin-top:4px;padding:4px 10px}}
-#guide-dlg{box-sizing:border-box;margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;padding:16px;border:0;border-radius:4px;background:#fff;color:#2f2d2b;font:400 14px/1.6 'Gothic A1','Noto Sans JP',sans-serif}#guide-dlg::backdrop{background:#0006}
+#guide-dlg{box-sizing:border-box;margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;padding:16px;border:0;border-radius:4px;background:#fff;color:#2f2d2b;font:400 14px/1.6 'Gothic A1','Noto Sans JP',sans-serif}#guide-dlg::backdrop{background:#0006}
 #guide-x{border:1px solid #e2e3e3;background:#fff;color:#2f2d2b;border-radius:3px;padding:4px 12px;cursor:pointer;font:600 13px 'Gothic A1','Noto Sans JP',sans-serif}
 #guide-dlg .lead{margin:0 0 12px;font-size:13px;color:#8b8680}
 #guide-dlg article{border-top:1.5px solid rgba(0,0,0,.14);padding:16px 0 18px}
-#guide-dlg h3{margin:0;font:800 19px tmrtall,'Gothic A1','Noto Sans JP',sans-serif}
+#guide-dlg h3{color:#2f2d2b!important;margin:0;font:800 19px tmrtall,'Gothic A1','Noto Sans JP',sans-serif}
 #guide-dlg .who{margin:2px 0 8px;font-size:13px;color:#8b8680}
 #guide-dlg .pages{margin:0 0 4px;font-weight:800;color:#4f6478}
+#guide-dlg .shots{display:flex;gap:10px;overflow-x:auto;margin:8px -16px 10px;padding:6px 16px 8px;background:#eef0f1;min-height:152px;overscroll-behavior-x:contain}
+#guide-dlg .shots figure{flex:none;margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+#guide-dlg .shots canvas{height:124px;width:auto;box-shadow:0 1px 2px #0002,0 4px 10px #0000000f}
+#guide-dlg .shots span{font-size:11px;color:#8b8680;white-space:nowrap}
 #guide-dlg .how{margin:0 0 10px;font-size:13px}
 #guide-dlg article button{padding:7px 16px;background:#2f2d2b;color:#fff;border:0;border-radius:3px;cursor:pointer;font:800 13px 'Gothic A1','Noto Sans JP',sans-serif}
 </style>
 <script>
 /* combo guide: one tap fills the page list for a kind of user */
 (()=>{const d=document.getElementById('guide-dlg'),P={"light":{"forms":["month","week1","habit"],"combo":["todo","memo"],"tp":["habit"]},"study":{"forms":["month","week1","daily","study","sleep"],"combo":[],"tp":[],"mev":true},"work":{"forms":["month","week2","gantt"],"combo":["top3","time","memo"],"tp":[],"mev":true},"habit":{"forms":["month","habit","graph","days100"],"combo":[],"tp":["habit","graph"]},"diary":{"forms":["year","month","diary","quotes","film","pixels"],"combo":[],"tp":[]},"book":{"forms":["month","reading","timeline","quotes"],"combo":[],"tp":[]}};
-document.getElementById('guide-open').onclick=()=>{d.showModal();d.scrollTop=0};
+const F=['tp','forms','combos','ci','ti','ccols','nocombo','cseed','notrack','copies','orient','mev','tpid','blank'];
+const use=g=>{S.tp=g.tp.map(t=>({...newTP(t),items:[],own:''}));S.forms=[...g.forms];S.ti=0;
+ S.combos=[[...g.combo]];S.ci=0;S.ccols=1;S.nocombo=!g.combo.length;S.cseed=true;S.notrack=false;
+ S.copies={};S.orient={};S.mev=!!g.mev};
+/* sample pages: borrow the settings, paint one of each page, then put everything back */
+const shots=async()=>{await fonts();for(const box of d.querySelectorAll('.shots')){const keep=F.map(k=>S[k]);let n=[];
+  try{use(P[box.dataset.s]);const seen={};for(const pg of pageList()){const id=pg.f+(pg.g||'')+(['week2','year2'].includes(pg.f)?pg.arg:'');if(seen[id])continue;seen[id]=1;
+     const fig=document.createElement('figure'),cv=paint(pg,3),cap=document.createElement('span');cap.textContent=pg.name.replace(/ · \d+$/,'');fig.append(cv,cap);n.push(fig)}}
+  finally{F.forEach((k,i)=>S[k]=keep[i])}
+  box.replaceChildren(...n)}trDom()};
+document.getElementById('guide-open').onclick=()=>{d.showModal();d.scrollTop=0;shots()};
 document.getElementById('guide-x').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close();const g=P[e.target.dataset&&e.target.dataset.g];if(!g)return;
- S.tp=g.tp.map(t=>({...newTP(t),items:[],own:''}));S.forms=[...g.forms];S.ti=0;
- S.combos=[[...g.combo]];S.ci=0;S.ccols=1;S.nocombo=!g.combo.length;S.cseed=true;S.notrack=false;
- S.copies={};S.orient={};S.mev=!!g.mev;d.close();ui();render();
+ use(g);d.close();ui();render();
  const pv=document.getElementById('preview');if(matchMedia('(min-width:761px),(min-width:600px) and (orientation:landscape)').matches)pv.scrollTop=0;else setTimeout(()=>pv.scrollIntoView({behavior:'smooth'}),250)});
 })();
 </script>
