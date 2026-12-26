@@ -213,7 +213,7 @@ aside button#ask-open{width:auto;margin:18px auto 8px;padding:7px 18px;backgroun
 <script>
 const $=id=>document.getElementById(id);
 const SIZES={'패스포트':[89,124],'슬림 노트':[95,147.5],'A6':[105,148],'B6':[125,176],'A5':[148,210],'트래블러':[110,210],'A4':[210,297]};
-const COLORS={'흰색':'#ffffff','미색':'#fbf6ea','분홍':'#fcecee','민트':'#eaf5ee','하늘':'#e9f1fb','라벤더':'#f0ecf8','버터':'#fff5d6','크라프트':'#e3cfb0'};
+const COLORS={'흰색':'#ffffff','미색':'#fdfaf3','분홍':'#fdf5f6','민트':'#f3faf6','하늘':'#f3f7fd','라벤더':'#f7f5fb','버터':'#fffae8','크라프트':'#f0e5d4'};
 const PATTERNS={none:'무지',dot:'도트',grid:'모눈',line:'줄'};
 const THEMES={basic:{n:'기본',acc:'#555555',head:"800 {s}px 'Gothic A1','Noto Sans JP'",body:"'Gothic A1','Noto Sans JP'",band:null},
  mono:{n:'블랙 라벨',acc:'#111111',head:"800 {s}px 'Gothic A1','Noto Sans JP'",body:"'Gothic A1','Noto Sans JP'",band:'#111111',inv:true}};
@@ -234,6 +234,8 @@ let FRESH=true;try{const v=localStorage.getItem('kankan');FRESH=!v;Object.assign
 /* first visit: three tracker pages ready to use (habit, graph, both), graph items left blank */
 if(FRESH)S.forms=['year','month','habit','graph','hgraph','week2','daily'];
 S.forms=S.forms.filter(f=>f!=='clock7');
+/* paper colours got paler: move saved picks to the new shade */
+S.color={"#fbf6ea":"#fdfaf3","#fcecee":"#fdf5f6","#eaf5ee":"#f3faf6","#e9f1fb":"#f3f7fd","#f0ecf8":"#f7f5fb","#fff5d6":"#fffae8","#e3cfb0":"#f0e5d4"}[S.color]||S.color;
 if(S.dtop==='clock')S.dtop='none';
 if(!THEMES[S.theme])S.theme='basic';
 const hgGeo=(W,H)=>{const x0=Math.max(18,W*.13),cw=(W-x0-3)/NC(),top=14,rows=H>75?6:5,rh=Math.min(5.6,(H-top)*.44/rows),gt=top+rh*rows+4,gb=H-3;return{x0,cw,top,rows,rh,gt,gb}};
